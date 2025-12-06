@@ -1,0 +1,61 @@
+{
+  "calculation_parameter": {
+    "material_model": "monotropic",
+    "wound_layup": 1, // this can be deactivated to see only the isotensoid laminate
+    "dz": 1
+  },
+  "dimensioning_parameter": {
+    "p_nwp": 70,  // internal pressure in MPa
+    "S": 2    // safety factor increases laminate thickness
+  },
+  "manufacturing": {
+    "tex": 800,  // lower values like 400-800 are better for structural properties, but manufacturing takes longer
+    "mu": 0.2  // 0.2 for non-geodesic winding; 0 for geodesic winding
+  },
+  "optimisation": {
+    "n_idx": 4000,
+    "n_idx_first_section": false,
+    "n_idx_layer_overlap": 20,
+    "delta_lamb": 0.005,
+    "epsilon_MSD": 0.0048,
+    "epsilon_phi_helical": 2.0,
+    "epsilon_phi_hoop": 0.5,
+    "delta_h": 1.5,
+    "n_sec": 15
+  },
+  "sub_components": {
+    "rho_liner": 1.14,
+    "t_liner": 5,
+    "r_B": 100,
+    "m_BOP": 8
+  },
+  "vessel_geometry": { 
+    "mode": "entire_vessel",
+    "geometry_type": "import",
+    "file": "example_tank_asymmetric_conical_full_rechtsundlinksgleich.csv",
+    "is_half_geometry": true 
+    //"r0": 30,
+    //"geometry_mode": "given_axes", // there is also a import option (see design_vessel)
+    //"a": 1200,
+    //"b": 260
+  },
+  "material": {
+    "E11": 139684,
+    "E22": 7200,
+    "G12": 4500,
+    "niu12": 0.28,
+    "R11t": 2798,
+    "R11c": 1470,
+    "R22t": 69,
+    "R22c": 200,
+    "R12": 75,
+    "alpha_11": 3.1e-06,
+    "alpha_22": 2.47e-05,
+    "beta_11": 0.00015,
+    "beta_22": 0.0048,
+    "m": 3.1,
+    "b_2_tau": 1.05,
+    "b_21": 0.125,
+    "rho_cfrp": 1.55
+  }
+}
